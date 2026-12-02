@@ -49,8 +49,43 @@ Inventory exposes both REST and gRPC interfaces to allow other services to acces
 | `ORDERS_SERVICE_URL` | `http://localhost:8084` | Second allowed CORS origin |
 | `CATALOG_SERVICE_URL` | `http://localhost:8082` | Catalog base URL |
 | `DB_FILE` | `db/inventory.db` | SQLite database file |
-
+| `REGISTRY_URL` | `http://localhost:8080` | API Gateway / Service Registry URL |
+| `SERVICE_NAME` | `inventory-service` | Logical name used to register Inventory |
+| `SERVICE_ADDRESS` | `http://localhost:8083` | REST address registered in the Registry |
 ---
+ ### 1.4 Service Discovery and API Gateway Registration
+
+Inventory participates in the platform's Service Discovery mechanism through the API Gateway Registry.
+
+| Element | Value |
+|---|---|
+| Logical service name | `inventory-service` |
+| Registered REST address | `http://localhost:8083` |
+| Registry endpoint | `POST /registry/register` |
+| Registry client | `src/registryClient.js` |
+
+At startup, `src/server.js` starts the REST and gRPC servers and triggers the Inventory registration process.
+
+The Registry Client sends an HTTP POST request to the API Gateway Registry with the following JSON body:
+
+```json
+{
+  "name": "inventory-service",
+  "address": "http://localhost:8083"
+}
+```
+
+If registration fails, the client retries automatically every 5 seconds until registration succeeds.
+
+The Registry URL, logical service name and advertised REST address are configurable through environment variables:
+
+- `REGISTRY_URL`
+- `SERVICE_NAME`
+- `SERVICE_ADDRESS`
+
+The registered address refers to the REST interface. The existing gRPC interface remains available on its configured port (`50051` by default).
+
+The existing REST endpoints, gRPC methods and Inventory database ownership remain unchanged.
 
 ## 2. Data objects
 
