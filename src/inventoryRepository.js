@@ -1,6 +1,6 @@
 const db = require("./db");
 
-const CATALOG_URL = process.env.CATALOG_SERVICE_URL || "http://localhost:8082";
+const CATALOG_URL = process.env.CATALOG_SERVICE_URL || "http://127.0.0.1:8080";
 
 class HttpError extends Error {
   constructor(status, message) {

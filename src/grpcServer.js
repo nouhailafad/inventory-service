@@ -46,6 +46,7 @@ function convertError(error) {
 
 // تحويل العناصر إلى الشكل الذي يستعمله Repository
 function convertItems(items) {
+  if (!Array.isArray(items)) return [];
   return items.map(item => ({
     productId: item.productId,
     quantity: item.quantity
